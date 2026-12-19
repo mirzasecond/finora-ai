@@ -7,17 +7,6 @@ import sharp from "sharp";
 const BASE = process.argv[2];
 if (!BASE) throw new Error("baseUrl wajib");
 
-async function login(email, password) {
-  const response = await fetch(`${BASE}/api/auth/sign-in/email`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", origin: BASE },
-    body: JSON.stringify({ email, password }),
-  });
-  const cookies = (response.headers.getSetCookie?.() ?? []).map((cookie) => cookie.split(";")[0]).join("; ");
-  if (!response.ok) throw new Error(`login gagal: ${response.status} ${await response.text()}`);
-  return cookies;
-}
-
 async function main() {
   const email = `probe-${Date.now()}@finora.test`;
   const password = "RahasiaKuat123";

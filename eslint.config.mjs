@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Keluaran build/deploy Vercel (salinan penuh proyek + node_modules):
+    ".vercel/**",
+    ".storage/**",
+    "drizzle/meta/**",
   ]),
 ]);
 
