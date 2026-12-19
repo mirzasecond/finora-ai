@@ -11,6 +11,11 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   // `pg` is a native-ish driver and must stay outside the bundler.
   serverExternalPackages: ["pg", "tesseract.js", "sharp", "pdfjs-dist", "@napi-rs/canvas"],
+  // Vercel hanya menyalin sebagian paket; worker OCR butuh paket utuh + core WASM.
+  outputFileTracingIncludes: {
+    "/api/scan": ["./node_modules/tesseract.js/**/*", "./node_modules/tesseract.js-core/**/*", "./node_modules/bmp-js/**/*", "./node_modules/idb-keyval/**/*", "./node_modules/is-url/**/*", "./node_modules/node-fetch/**/*", "./node_modules/regenerator-runtime/**/*", "./node_modules/wasm-feature-detect/**/*", "./node_modules/zlibjs/**/*", "./node_modules/pdfjs-dist/**/*"],
+    "/api/scan/[id]": ["./node_modules/tesseract.js/**/*", "./node_modules/tesseract.js-core/**/*", "./node_modules/bmp-js/**/*", "./node_modules/idb-keyval/**/*", "./node_modules/is-url/**/*", "./node_modules/node-fetch/**/*", "./node_modules/regenerator-runtime/**/*", "./node_modules/wasm-feature-detect/**/*", "./node_modules/zlibjs/**/*", "./node_modules/pdfjs-dist/**/*"],
+  },
   poweredByHeader: false,
   turbopack: {
     rules: {

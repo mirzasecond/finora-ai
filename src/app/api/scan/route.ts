@@ -7,6 +7,8 @@ import { ALLOWED_MIME } from "@/lib/services/storage";
 import { storageConfig } from "@/lib/env";
 
 export const dynamic = "force-dynamic";
+// Unduh model OCR + proses gambar bisa melewati 10 detik pada permintaan pertama.
+export const maxDuration = 60;
 
 export const POST = route(async (request: Request) => {
   const user = await requireApiUser();

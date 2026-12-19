@@ -74,6 +74,8 @@ node scripts/seed-demo.mjs http://127.0.0.1:3000 <email> <password>
 | `NEXT_PUBLIC_APP_URL` | ✅ | URL aplikasi (dipakai Better Auth `trustedOrigins`). |
 | `OPENAI_API_KEY` | opsional | Mengaktifkan AI Vision (pengganti mesin lokal) + narasi asisten. |
 | `RECEIPT_ENGINE` | opsional | `auto` (default) · `local` (paksa OCR lokal) · `off` (matikan ekstraksi). |
+| `OCR_TIMEOUT_MS` | opsional | Batas waktu OCR; default 60 dtk lokal, 35 dtk di Vercel. |
+| `PG_POOL_MAX` | opsional | Ukuran pool koneksi; default 3 lokal, 5 produksi. |
 | `OCR_LANG` | opsional | Bahasa model OCR lokal, default `ind+eng`. |
 | `OCR_CACHE_DIR` | opsional | Lokasi cache model OCR (default `./.storage/tessdata`). |
 | `OPENAI_VISION_MODEL` | opsional | Default `gpt-4.1-mini`. |

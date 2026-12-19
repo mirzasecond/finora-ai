@@ -22,3 +22,6 @@ export const DELETE = route(async (_request: Request, context: Context) => {
   await discardReceipt(user.id, id);
   return ok({ discarded: true });
 });
+
+// Unduh model OCR + proses gambar bisa melewati 10 detik pada permintaan pertama.
+export const maxDuration = 60;

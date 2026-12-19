@@ -31,7 +31,10 @@ function ocrLang(): string {
 }
 
 function cacheDir(): string {
-  return process.env.OCR_CACHE_DIR ?? path.join(storageConfig().localRoot, "tessdata");
+  const explicit = process.env.OCR_CACHE_DIR;
+  if (explicit) return explicit;
+  // Model bahasa Tesseract harus diunduh ke direktori yang bisa ditulis.
+  return path.join(storageConfig().localRoot, "tessdata");
 }
 
 async function getWorker(): Promise<Worker> {
@@ -47,10 +50,33 @@ async function getWorker(): Promise<Worker> {
   return workerPromise;
 }
 
+/**
+ * Batas waktu OCR. Tanpa ini, kegagalan memuat worker akan menggantung sampai
+ * fungsi serverless dibunuh (504). Dengan batas waktu, pengguna mendapat pesan
+ * jelas dan dapat mengisi data secara manual.
+ */
+function ocrTimeoutMs(): number {
+  return Number(process.env.OCR_TIMEOUT_MS ?? (process.env.VERCEL ? "35000" : "60000"));
+}
+
+function withDeadline<T>(promise: Promise<T>, label: string): Promise<T> {
+  const limit = ocrTimeoutMs();
+  return Promise.race([
+    promise,
+    new Promise<never>((_, reject) => {
+      const timer = setTimeout(() => {
+        reject(badRequest(`OCR melewati batas waktu ${Math.round(limit / 1000)} detik (${label}). Mesin OCR tidak tersedia di lingkungan ini — isi data transaksi secara manual, atau atur OPENAI_API_KEY untuk memakai AI Vision.`));
+      }, limit);
+      // Jangan menahan proses hidup hanya karena timer ini.
+      if (typeof timer.unref === "function") timer.unref();
+    }),
+  ]);
+}
+
 /** Serialisasi pekerjaan OCR: satu worker menangani satu gambar pada satu waktu. */
 async function recognizeQueued(image: Buffer): Promise<{ text: string; confidence: number }> {
-  const worker = await getWorker();
-  const job = jobQueue.then(() => worker.recognize(image));
+  const worker = await withDeadline(getWorker(), "memuat worker");
+  const job = withDeadline(jobQueue.then(() => worker.recognize(image)), "membaca dokumen");
   jobQueue = job.then(
     () => undefined,
     () => undefined,

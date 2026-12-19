@@ -3,7 +3,7 @@ import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
 
 import { db, schema } from "@/lib/db";
-import { appUrl, authSecret, isProd } from "@/lib/env";
+import { appUrl, authSecret, isProd, trustedOrigins } from "@/lib/env";
 import { sendTransactionalEmail } from "@/lib/mailer";
 import { bootstrapUser } from "@/lib/services/bootstrap";
 
@@ -11,7 +11,7 @@ export const auth = betterAuth({
   appName: "FINORA AI",
   baseURL: appUrl(),
   secret: authSecret(),
-  trustedOrigins: [appUrl()],
+  trustedOrigins: trustedOrigins(),
   database: drizzleAdapter(db, {
     provider: "pg",
     schema,

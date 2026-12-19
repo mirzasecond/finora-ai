@@ -1,13 +1,30 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
-  "regions": ["sin1"],
+  "regions": [
+    "sin1"
+  ],
   "buildCommand": "npm run build",
   "installCommand": "npm install",
   "headers": [
     {
       "source": "/api/receipts/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "private, no-store" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        }
+      ]
     }
-  ]
+  ],
+  "functions": {
+    "src/app/api/scan/route.ts": {
+      "maxDuration": 60,
+      "includeFiles": "{node_modules/{tesseract.js,tesseract.js-core,bmp-js,idb-keyval,is-url,node-fetch,regenerator-runtime,wasm-feature-detect,zlibjs,pdfjs-dist}/**/*,tessdata/**/*}"
+    },
+    "src/app/api/scan/[id]/route.ts": {
+      "maxDuration": 60,
+      "includeFiles": "{node_modules/{tesseract.js,tesseract.js-core,bmp-js,idb-keyval,is-url,node-fetch,regenerator-runtime,wasm-feature-detect,zlibjs,pdfjs-dist}/**/*,tessdata/**/*}"
+    }
+  }
 }

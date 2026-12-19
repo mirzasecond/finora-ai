@@ -80,3 +80,47 @@ jalankan langkah 1.3 setiap kali ada migrasi baru, agar deploy tidak pernah meng
 Aplikasi ini hanya membutuhkan Node.js 20+, PostgreSQL (Neon atau lainnya), dan penyimpanan objek
 kompatibel untuk bukti. Jalankan `npm run build && npm start` di belakang reverse proxy dengan HTTPS;
 set `NEXT_PUBLIC_APP_URL` ke URL publik agar cookie sesi dan CORS Better Auth benar.
+
+
+---
+
+## 9. Catatan deploy yang sudah diuji (Vercel + Neon)
+
+Alur ini benar-benar dijalankan pada project `racing-poplar-ks2ai1g` dan hasilnya diverifikasi
+dengan 49 uji end-to-end ke URL produksi.
+
+```bash
+vercel login                       # device flow (kode di browser)
+vercel link --yes --project <nama-project>
+vercel storage create finora-receipts --type blob --access private
+vercel storage connect finora-receipts --auth token --add-rw-token -e production --yes
+printf '%s' "$(openssl rand -base64 32)" | vercel env add BETTER_AUTH_SECRET production
+vercel env pull .env.local --environment=production
+npm run db:migrate                 # memakai DATABASE_URL dari env produksi
+vercel --prod --yes
+npm run smoke -- https://<domain-produksi>   # verifikasi nyata, bukan asumsi
+```
+
+### Hal yang sering menggagalkan deploy Next.js + OCR di Vercel
+
+| Gejala | Penyebab | Solusi yang dipakai |
+| --- | --- | --- |
+| Build gagal: `DATABASE_URL is required` | modul DB membuat koneksi saat import | pool koneksi **lazy** (`src/lib/db/index.ts`) |
+| Semua 401 / 302 ke SSO | Deployment Protection aktif pada project hasil claim | matikan Vercel Authentication (`scripts/disable-deployment-protection.mjs`) |
+| `403 INVALID_ORIGIN` saat daftar/masuk | origin tidak dipercaya | `trustedOrigins()` membaca `NEXT_PUBLIC_APP_URL`, `VERCEL_PROJECT_PRODUCTION_URL`, `VERCEL_URL` |
+| `Cannot find module '..'` lalu 504 | paket `tesseract.js` tidak disalin utuh ke fungsi | `outputFileTracingIncludes` + `functions[].includeFiles` |
+| `Cannot find module 'bmp-js'` | dependensi internal OCR tidak ikut | seluruh dependensi tesseract.js ikut disalin |
+| EACCES saat unggah bukti | filesystem read-only | Vercel Blob (privat) + fallback `/tmp` dengan pesan jelas |
+| Model OCR lambat pada permintaan pertama | cache model hilang saat cold start | `OCR_TIMEOUT_MS` + pesan manual entry, model di-cache di `/tmp` |
+
+### Membuat skema tanpa CLI (mis. dari ponsel)
+
+`finora-schema-bootstrap.sql` berisi seluruh DDL migrasi 0000 + penanda migrasi, sudah diuji
+pada database kosong (20 tabel, enum, index, constraint, uji tulis). Tempel isinya ke Neon
+SQL Editor lalu jalankan.
+
+### Membersihkan data uji produksi
+
+```bash
+node scripts/cleanup-test-accounts.mjs .env.vercel.local
+```
