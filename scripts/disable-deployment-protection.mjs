@@ -9,10 +9,30 @@ import { readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import path from "node:path";
 
-const PROJECT_NAME = process.argv[2] ?? "racing-poplar-ks2ai1g";
-const TEAM_SLUG = process.argv[3] ?? "mirzarazaqu-6031s-projects";
+// Nama project & slug team dibaca dari .vercel/project.json (hasil `vercel link`)
+// supaya tidak ada identitas akun yang tertulis di dalam kode.
+function linkedProject() {
+  try {
+    const linked = JSON.parse(readFileSync(".vercel/project.json", "utf8"));
+    return { name: linked.projectName ?? null, team: linked.orgId ?? null, projectId: linked.projectId ?? null };
+  } catch {
+    return { name: null, team: null, projectId: null };
+  }
+}
+
+const linked = linkedProject();
+const PROJECT_NAME = process.argv[2] ?? linked.name;
+const TEAM_SLUG = process.argv[3] ?? null;
+if (!PROJECT_NAME) {
+  console.error("Nama project tidak diketahui. Jalankan `vercel link` dulu atau: node scripts/disable-deployment-protection.mjs <project> [team-slug]");
+  process.exit(1);
+}
 
 const authPath = path.join(homedir(), ".local/share/com.vercel.cli/auth.json");
+
+function projectQuery() {
+  return TEAM_SLUG ? `?slug=${encodeURIComponent(TEAM_SLUG)}` : "";
+}
 
 async function request(method, endpoint, body) {
   const token = JSON.parse(readFileSync(authPath, "utf8")).token;
@@ -37,7 +57,7 @@ async function request(method, endpoint, body) {
 async function main() {
   const project = await request(
     "GET",
-    `/v9/projects/${encodeURIComponent(PROJECT_NAME)}?slug=${encodeURIComponent(TEAM_SLUG)}`,
+    `/v9/projects/${encodeURIComponent(PROJECT_NAME)}${projectQuery()}`,
   );
   console.log(`Project: ${project.name} (id ${project.id})`);
   console.log(
@@ -51,7 +71,7 @@ async function main() {
     return;
   }
 
-  const updated = await request("PATCH", `/v9/projects/${project.id}?slug=${encodeURIComponent(TEAM_SLUG)}`, {
+  const updated = await request("PATCH", `/v9/projects/${project.id}${projectQuery()}`, {
     ssoProtection: null,
   });
 

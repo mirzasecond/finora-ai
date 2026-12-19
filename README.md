@@ -203,6 +203,23 @@ subtotal+pajak−diskon × kualitas OCR). Bila dokumen bukan struk, hasilnya kos
 - **Restore backup** mengganti seluruh data keuangan akun (bukan merge) dan tidak memulihkan berkas gambar bukti.
 - **Belum ada**: multi-akun/keluarga, sinkronisasi bank otomatis, cron Vercel terjadwal untuk tagihan (saat ini dijalankan idempoten setiap aplikasi dibuka).
 
+## Hak Cipta & Lisensi
+
+Copyright (c) 2026 **Mirza Razaq**. Seluruh hak cipta dilindungi — *All rights reserved*.
+
+FINORA AI adalah perangkat lunak **proprietary**. Repositori ini dipublikasikan untuk
+keperluan arsip, pencatatan waktu kepemilikan, dan referensi. Publikasi di GitHub
+**bukan** pemberian lisensi: tanpa izin tertulis, dilarang menggunakan (termasuk untuk
+keperluan komersial), menyalin, mengubah, atau menyebarluaskan kode ini. Ketentuan
+lengkap ada di berkas [LICENSE](./LICENSE).
+
+Kemampuan teknis GitHub untuk melihat atau mem-fork repositori publik tidak memberikan
+hak apa pun atas perangkat lunak ini. Pustaka pihak ketiga (Next.js, React, Drizzle ORM,
+Better Auth, Tesseract.js, pdf.js, Sharp, Recharts, Tailwind CSS) tetap tunduk pada
+lisensinya masing-masing (umumnya MIT/Apache-2.0).
+
+Untuk permintaan izin atau lisensi komersial: https://github.com/mirzasecond
+
 ## 10. Dokumentasi lanjutan
 
 - [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) — langkah Neon + Vercel + Blob.

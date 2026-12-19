@@ -1,0 +1,82 @@
+LICENSE — FINORA AI
+===================
+
+Copyright (c) 2026 Mirza Razaq. Seluruh hak cipta dilindungi.
+
+All rights reserved.
+
+
+1. KEPEMILIKAN
+-------------
+Perangkat lunak ini, termasuk kode sumber, skema basis data, rancangan antarmuka,
+dokumentasi, dan seluruh berkas terkait (selanjutnya disebut "Perangkat Lunak"),
+merupakan karya cipta yang dilindungi undang-undang, termasuk Undang-Undang
+Republik Indonesia Nomor 28 Tahun 2014 tentang Hak Cipta dan peraturan
+internasional yang berlaku.
+
+Hak cipta atas Perangkat Lunak ini tetap berada pada pemegang hak cipta di atas.
+Kode ini dipublikasikan di GitHub semata-mata untuk keperluan arsip, pencatatan
+waktu kepemilikan, dan referensi. Publikasi ini BUKAN pemberian lisensi.
+
+
+2. LARANGAN
+-----------
+Tanpa izin tertulis terlebih dahulu dari pemegang hak cipta, dilarang:
+
+  a. menggunakan Perangkat Lunak, sebagian maupun seluruhnya, untuk keperluan
+     komersial dalam bentuk apa pun;
+  b. menyalin, menggandakan, atau menyimpan salinan di luar yang diizinkan oleh
+     ketentuan platform (lihat bagian 3);
+  c. mengubah, menerjemahkan, atau membuat karya turunan berdasarkan
+     Perangkat Lunak;
+  d. menyebarluaskan, menerbitkan ulang, menjual, menyewakan, atau
+     memindahkan hak atas Perangkat Lunak;
+  e. menghapus atau menyamarkan pemberitahuan hak cipta dalam berkas apa pun.
+
+Tidak ada lisensi tersirat, estoppel, atau lisensi lain yang diberikan, kecuali
+izin tertulis dari pemegang hak cipta.
+
+
+3. TENTANG GITHUB
+-----------------
+Ketentuan layanan GitHub memberi pengguna platform kemampuan teknis untuk
+melihat dan mem-fork repositori publik. Kemampuan teknis tersebut TIDAK
+memberikan hak atas Perangkat Lunak ini. Fork, klon, atau tampilan yang
+ditimbulkan bukan merupakan lisensi untuk menggunakan Perangkat Lunak, dan
+setiap penggunaan tetap tunduk pada bagian 2.
+
+
+4. KOMPONEN PIHAK KETIGA
+------------------------
+Perangkat Lunak ini memanfaatkan pustaka pihak ketiga (antara lain Next.js,
+React, Drizzle ORM, Better Auth, Tesseract.js, pdf.js, Sharp, Recharts,
+Tailwind CSS). Setiap pustaka tersebut tetap tunduk pada lisensinya
+masing-masing, umumnya MIT atau Apache-2.0. Ketentuan ini tidak mengubah
+lisensi pihak ketiga tersebut.
+
+
+5. TANPA JAMINAN
+----------------
+PERANGKAT LUNAK INI DISEDIAKAN "SEBAGAIMANA ADANYA", TANPA JAMINAN DALAM
+BENTUK APA PUN, BAIK TERSURAT MAUPUN TERSIRAT, TERMASUK NAMUN TIDAK TERBATAS
+PADA JAMINAN KELAYAKAN UNTUK DIPERDAGANGKAN, KESESUAIAN UNTUK TUJUAN TERTENTU,
+SERTA TIDAK ADANYA PELANGGARAN HAK. PEMEGANG HAK CIPTA TIDAK BERTANGGUNG JAWAB
+ATAS KERUGIAN ATAU KLAIM APA PUN YANG TIMBUL DARI PENGGUNAAN PERANGKAT LUNAK
+INI. PERANGKAT LUNAK INI BUKAN ALAT NASIHAT KEUANGAN DAN BUKAN PENGGANTI
+PENCATATAN RESMI DARI LEMBAGA KEUANGAN.
+
+
+6. IZIN PENGGUNAAN
+------------------
+Untuk meminta izin penggunaan, kerja sama, atau lisensi komersial, hubungi
+pemegang hak cipta melalui https://github.com/mirzasecond.
+
+
+--- ENGLISH SUMMARY (for reference only; the Indonesian text above prevails) ---
+
+Copyright (c) 2026 Mirza Razaq. All rights reserved. This source code and all
+associated files are published for archival and reference purposes only. No
+license, express or implied, is granted to use, copy, modify, distribute, or
+commercially exploit this software without prior written permission from the
+copyright holder. The ability to view or fork a public GitHub repository does
+not constitute such permission.
