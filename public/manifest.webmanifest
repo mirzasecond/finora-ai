@@ -1,0 +1,32 @@
+{
+  "name": "FINORA AI",
+  "short_name": "FINORA",
+  "description": "Pengelola keuangan pribadi berbasis AI: pindai struk, catat transaksi, pantau anggaran.",
+  "start_url": "/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#060b13",
+  "theme_color": "#060b13",
+  "lang": "id",
+  "categories": ["finance", "productivity"],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    { "name": "Pindai Struk", "url": "/scan" },
+    { "name": "Tambah Transaksi", "url": "/transactions?new=1" },
+    { "name": "Tanya AI", "url": "/assistant" }
+  ]
+}

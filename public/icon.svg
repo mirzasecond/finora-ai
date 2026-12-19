@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="FINORA AI">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#34d399" />
+      <stop offset="1" stop-color="#047857" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#060b13" />
+  <rect x="88" y="88" width="336" height="336" rx="88" fill="url(#g)" />
+  <path d="M176 344V216l80-56 80 56v128h-56v-72h-48v72h-56Z" fill="#04120c" opacity="0.9" />
+  <path d="M160 352h192" stroke="#04120c" stroke-width="20" stroke-linecap="round" />
+</svg>
